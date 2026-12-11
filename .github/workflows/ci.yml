@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Syntax check entry files
+        run: node --check server.js && node --check src/tingo.js
+      - name: Smoke test (local tingodb, no external services)
+        run: |
+          LSRV_PORT=28481 node server.js > server.log 2>&1 &
+          for i in $(seq 1 90); do grep -q listening server.log && break; sleep 1; done
+          curl -sf http://localhost:28481/find/FIHEL | grep -q FIHEL
+      - run: npm audit --audit-level=high --omit=dev

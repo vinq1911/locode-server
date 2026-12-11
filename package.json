@@ -19,8 +19,6 @@
   "homepage": "https://github.com/vinq1911/locode-server#readme",
   "dependencies": {
     "express": "^4.17.1",
-    "mongodb": "^3.6.3",
-    "mongoose": "^5.11.1",
     "tingodb": "^0.6.1"
   }
 }
